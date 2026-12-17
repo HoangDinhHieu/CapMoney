@@ -1,0 +1,12 @@
+### 1. Kiểm tra kết nối PostgreSQL
+GET http://localhost:3000/api/health
+
+### 2. Test Đăng ký tài khoản
+POST http://localhost:3000/api/auth/register
+Content-Type: application/json
+
+{
+  "full_name": "Hoàng Đình Hiếu",
+  "email": "hieu@test.com",
+  "password": "123456"
+}
