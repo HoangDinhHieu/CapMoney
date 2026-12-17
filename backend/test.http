@@ -35,3 +35,28 @@ Content-Type: application/json
   "email": "hieu@test.com",
   "password": "123456"
 }
+### 7. Tạo ngân sách Ăn uống (1,500,000đ)
+POST http://localhost:3000/api/budgets
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "category_id": 1,
+  "name": "Ngân sách Ăn uống tháng 12",
+  "amount_limit": 1500000,
+  "period": "monthly",
+  "start_date": "2026-12-01",
+  "end_date": "2026-12-31"
+}
+
+### 8. Xem danh sách ngân sách & % đã chi
+GET http://localhost:3000/api/budgets
+Authorization: Bearer {{token}}
+
+### 9. Xem thống kê biểu đồ tháng 12/2026
+GET http://localhost:3000/api/analytics/summary?month=2026-12
+Authorization: Bearer {{token}}
+
+### 10. Xem điểm chi tiêu trên bản đồ tháng 12/2026
+GET http://localhost:3000/api/analytics/map?month=2026-12
+Authorization: Bearer {{token}}
