@@ -1,12 +1,37 @@
-### 1. Kiểm tra kết nối PostgreSQL
-GET http://localhost:3000/api/health
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJoaWV1QHRlc3QuY29tIiwiaWF0IjoxNzk3NDk5MTcwLCJleHAiOjE3OTgxMDM5NzB9.Pi5tHZgrOiWJAZylh9Mi9C-COkiFFIeYnkN0xUlh6aE
 
-### 2. Test Đăng ký tài khoản
-POST http://localhost:3000/api/auth/register
+### 3. Lấy danh sách Ví
+GET http://localhost:3000/api/wallets
+Authorization: Bearer {{token}}
+
+### 4. Lấy danh sách Danh mục
+GET http://localhost:3000/api/categories
+Authorization: Bearer {{token}}
+
+### 5. Thêm 1 giao dịch Ăn uống (-240,000đ)
+POST http://localhost:3000/api/transactions
+Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
-  "full_name": "Hoàng Đình Hiếu",
+  "wallet_id": 1,
+  "category_id": 1,
+  "type": "expense",
+  "amount": 240000,
+  "note": "Ăn trưa cơm tấm",
+  "latitude": 21.54636,
+  "longitude": 105.84287,
+  "location_name": "P. Tích Lương, Thái Nguyên"
+}
+
+### 6. Xem danh sách giao dịch tháng 12/2026
+GET http://localhost:3000/api/transactions?month=2026-12
+Authorization: Bearer {{token}}
+### Đăng nhập để lấy token
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{
   "email": "hieu@test.com",
   "password": "123456"
 }

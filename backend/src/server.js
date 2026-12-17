@@ -4,6 +4,8 @@ require('dotenv').config();
 
 const pool = require('./config/db');
 const authRoutes = require('./routes/auth.routes');
+const walletRoutes = require('./routes/wallet.routes');
+const transactionRoutes = require('./routes/transaction.routes');
 
 const app = express();
 app.use(cors());
@@ -20,6 +22,8 @@ app.get('/api/health', async (req, res) => {
 });
 
 app.use('/api/auth', authRoutes);
+app.use('/api', walletRoutes);
+app.use('/api/transactions', transactionRoutes);
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
